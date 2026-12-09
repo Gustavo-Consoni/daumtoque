@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dá um Toque | Cartões NFC personalizados</title>
+  <meta name="description" content="Cartões NFC personalizados em três modalidades: cartão profissional, cardápio digital para restaurantes e convite de casamento. Basta aproximar o celular.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="./src/output.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ═══════════ Cabeçalho ═══════════ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <div class="header-bar mx-auto flex max-w-6xl items-center justify-between rounded-full border border-transparent py-2.5 pr-2.5 pl-5 backdrop-blur-xl">
+      <a href="index.html" class="flex items-center gap-2.5 font-display font-semibold text-white">
+        <span class="grid size-8 place-items-center rounded-lg bg-linear-to-br from-accent to-accent-2 text-zinc-950">
+          <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a9 9 0 0 1 0 12"/><path d="M15 3.5a13 13 0 0 1 0 17"/></svg>
+        </span>
+        Dá um Toque
+      </a>
+      <nav class="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
+        <a href="profissional.html" class="transition hover:text-white">Profissional</a>
+        <a href="cardapio.html" class="transition hover:text-white">Cardápio</a>
+        <a href="casamento.html" class="transition hover:text-white">Casamento</a>
+      </nav>
+      <a data-whatsapp class="btn-light hidden md:inline-flex">Fale conosco</a>
+      <button id="menu-btn" class="grid size-10 place-items-center rounded-full text-white md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="glass mx-auto mt-2 hidden max-w-6xl bg-zinc-950/70 p-3 md:hidden">
+      <nav class="flex flex-col text-zinc-300">
+        <a href="profissional.html" class="rounded-2xl px-4 py-3 hover:bg-white/5">Cartão Profissional</a>
+        <a href="cardapio.html" class="rounded-2xl px-4 py-3 hover:bg-white/5">Cardápio Digital</a>
+        <a href="casamento.html" class="rounded-2xl px-4 py-3 hover:bg-white/5">Convite de Casamento</a>
+        <a data-whatsapp class="btn-primary mt-2">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════ Hero ═══════════ -->
+    <section class="relative overflow-hidden pt-36 pb-24 md:pt-44 md:pb-32">
+      <div class="bg-grid absolute inset-0 -z-10"></div>
+      <div class="glow -top-40 -left-40 -z-10 size-[36rem] bg-accent/25"></div>
+      <div class="glow top-20 -right-40 -z-10 size-[30rem] bg-accent-2/20"></div>
+
+      <div class="container-x grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
+        <div class="reveal">
+          <span class="eyebrow"><span class="size-1.5 rounded-full bg-accent"></span>Cartões NFC personalizados</span>
+          <h1 class="mt-7 text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl">
+            Um toque.<br><span class="text-gradient">Tudo o que importa.</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-zinc-400">
+            Seu contato profissional, o cardápio do seu restaurante ou o convite do seu casamento, a um toque do celular de quem importa. Sem aplicativo, sem papel perdido.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#modalidades" class="btn-primary">Conhecer as modalidades
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a href="#nfc" class="btn-ghost">Como o NFC funciona</a>
+          </div>
+          <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-zinc-400">
+            <li class="flex items-center gap-2"><svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem aplicativo</li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>iPhone e Android</li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atualizável quando quiser</li>
+          </ul>
+        </div>
+
+        <!-- Leque com os 3 cartões -->
+        <div class="reveal relative mx-auto h-[420px] w-full max-w-md sm:h-[500px]" aria-hidden="true">
+          <div class="absolute top-1/2 left-1/2 size-[26rem] -translate-x-1/2 -translate-y-1/2">
+            <span class="nfc-ring"></span>
+            <span class="nfc-ring [animation-delay:1s]"></span>
+            <span class="nfc-ring [animation-delay:2s]"></span>
+          </div>
+
+          <!-- Profissional -->
+          <div class="absolute top-[16%] left-[2%] w-36 -rotate-12 sm:left-[4%] sm:w-44">
+            <img src="./images/cartao-profissional.webp" alt="" width="648" height="1026" class="nfc-card animate-float [animation-delay:-2s]">
+          </div>
+          <!-- Casamento -->
+          <div class="absolute top-[16%] right-[2%] w-36 rotate-12 sm:right-[4%] sm:w-44">
+            <img src="./images/cartao-casamento.webp" alt="" width="648" height="1026" class="nfc-card animate-float [animation-delay:-4s]">
+          </div>
+          <!-- Cardápio -->
+          <div class="absolute top-[6%] left-1/2 z-10 w-40 -translate-x-1/2 sm:w-48">
+            <img src="./images/cartao-cardapio.webp" alt="" width="648" height="1026" class="nfc-card animate-float">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Números ═══════════ -->
+    <section class="border-y border-white/5 bg-white/2">
+      <div class="container-x grid grid-cols-2 divide-white/5 md:grid-cols-4 md:divide-x">
+        <div class="px-4 py-10 text-center">
+          <p class="font-display text-4xl font-semibold text-white">1</p>
+          <p class="mt-2 text-sm">toque para abrir</p>
+        </div>
+        <div class="px-4 py-10 text-center">
+          <p class="font-display text-4xl font-semibold text-white">0</p>
+          <p class="mt-2 text-sm">aplicativos para baixar</p>
+        </div>
+        <div class="px-4 py-10 text-center">
+          <p class="font-display text-4xl font-semibold text-white">3</p>
+          <p class="mt-2 text-sm">modalidades</p>
+        </div>
+        <div class="px-4 py-10 text-center">
+          <p class="font-display text-4xl font-semibold text-white">100%</p>
+          <p class="mt-2 text-sm">personalizado</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Como o NFC funciona ═══════════ -->
+    <section id="nfc" class="scroll-mt-24 py-24 md:py-32">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="eyebrow">A tecnologia</span>
+          <h2 class="section-title">Simples como pagar por aproximação</h2>
+          <p class="section-lead">Cada cartão tem um pequeno chip NFC com o link da sua página. Quando alguém encosta o celular, a página abre na hora.</p>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-3">
+          <div class="reveal glass relative overflow-hidden p-8">
+            <span class="font-display text-6xl font-semibold text-white/5 absolute top-4 right-6">01</span>
+            <div class="icon-box">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold">Aproxime o celular</h3>
+            <p class="mt-3 leading-relaxed">Basta encostar o celular no cartão. Não precisa abrir câmera nem baixar nada.</p>
+          </div>
+          <div class="reveal glass relative overflow-hidden p-8 [transition-delay:120ms]">
+            <span class="font-display text-6xl font-semibold text-white/5 absolute top-4 right-6">02</span>
+            <div class="icon-box">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a9 9 0 0 1 0 12"/><path d="M15 3.5a13 13 0 0 1 0 17"/></svg>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold">O chip envia o link</h3>
+            <p class="mt-3 leading-relaxed">O chip do cartão transmite o endereço da sua página, como no pagamento por aproximação.</p>
+          </div>
+          <div class="reveal glass relative overflow-hidden p-8 [transition-delay:240ms]">
+            <span class="font-display text-6xl font-semibold text-white/5 absolute top-4 right-6">03</span>
+            <div class="icon-box">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold">Sua página abre</h3>
+            <p class="mt-3 leading-relaxed">Perfil, cardápio ou convite aparecem na tela. E dá para atualizar a página sem trocar o cartão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Modalidades ═══════════ -->
+    <section id="modalidades" class="scroll-mt-24 pb-24 md:pb-32">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="eyebrow">Modalidades</span>
+          <h2 class="section-title">Escolha como você quer <span class="text-gradient">dar um toque</span></h2>
+          <p class="section-lead">Três soluções completas: o cartão físico, a página digital e todo o processo cuidado por nós.</p>
+        </div>
+
+        <div class="mt-16 space-y-8">
+
+          <!-- Profissional -->
+          <article class="theme-pro reveal glass relative overflow-hidden p-8 md:p-14">
+            <div class="glow -top-32 -right-32 size-[28rem] bg-accent/15"></div>
+            <div class="relative grid items-center gap-14 lg:grid-cols-2">
+              <div>
+                <span class="eyebrow">01 · Para profissionais</span>
+                <h3 class="mt-6 text-3xl font-semibold tracking-tight md:text-4xl">Cartão Profissional</h3>
+                <p class="mt-5 text-lg leading-relaxed">O cartão de visita que ninguém joga fora. Com um toque, o cliente salva seu contato, acessa suas redes e conhece o seu trabalho.</p>
+                <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Salvar contato com um toque</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>WhatsApp, Instagram e LinkedIn</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Portfólio com fotos</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Preço menor a partir de 2 cartões</li>
+                </ul>
+                <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:flex-nowrap">
+                  <a href="profissional.html" class="btn-primary shrink-0 whitespace-nowrap">Ver como funciona
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <p class="text-sm lg:whitespace-nowrap">a partir de <span class="font-display text-xl font-semibold text-white">R$ 49,90</span> por cartão</p>
+                </div>
+              </div>
+
+              <div class="relative flex justify-center" aria-hidden="true">
+                <div class="phone">
+                  <div class="flex h-full flex-col bg-linear-to-b from-sky-950 via-zinc-950 to-zinc-950 px-4 pt-11 pb-4 text-center">
+                    <div class="mx-auto grid size-16 place-items-center rounded-full bg-linear-to-br from-accent to-accent-2 font-display text-xl font-bold text-zinc-950">AS</div>
+                    <p class="mt-3 font-display font-semibold text-white">Ana Souza</p>
+                    <p class="text-[11px] text-zinc-400">Arquiteta e Urbanista</p>
+                    <div class="mt-4 rounded-full bg-accent py-2 text-xs font-semibold text-zinc-950">Salvar contato</div>
+                    <div class="mt-3 grid grid-cols-4 gap-2 text-zinc-300">
+                      <span class="grid aspect-square place-items-center rounded-xl bg-white/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
+                      <span class="grid aspect-square place-items-center rounded-xl bg-white/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span>
+                      <span class="grid aspect-square place-items-center rounded-xl bg-white/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+                      <span class="grid aspect-square place-items-center rounded-xl bg-white/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                    </div>
+                    <p class="mt-5 text-left text-[10px] font-semibold tracking-widest text-zinc-500 uppercase">Portfólio</p>
+                    <div class="mt-2 grid flex-1 grid-cols-2 gap-2">
+                      <span class="rounded-xl bg-linear-to-br from-sky-500/40 to-indigo-500/20"></span>
+                      <span class="rounded-xl bg-linear-to-br from-indigo-500/40 to-sky-500/10"></span>
+                      <span class="rounded-xl bg-linear-to-br from-zinc-700 to-zinc-800"></span>
+                      <span class="rounded-xl bg-linear-to-br from-sky-400/30 to-zinc-800"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute bottom-8 left-0 w-28 -rotate-12 sm:left-6 sm:w-32">
+                  <img src="./images/cartao-profissional.webp" alt="" width="648" height="1026" class="nfc-card animate-float">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cardápio -->
+          <article class="theme-food reveal glass relative overflow-hidden p-8 md:p-14">
+            <div class="glow -top-32 -left-32 size-[28rem] bg-accent/15"></div>
+            <div class="relative grid items-center gap-14 lg:grid-cols-2">
+              <div class="lg:order-2">
+                <span class="eyebrow">02 · Para restaurantes</span>
+                <h3 class="mt-6 text-3xl font-semibold tracking-tight md:text-4xl">Cardápio Digital</h3>
+                <p class="mt-5 text-lg leading-relaxed">Placas NFC nas mesas que abrem o cardápio do seu restaurante. Mude pratos e preços quando quiser, sem reimprimir nada.</p>
+                <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Placas numeradas por mesa</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Fotos e descrições dos pratos</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Preços sempre atualizados</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>QR code para qualquer celular</li>
+                </ul>
+                <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:flex-nowrap">
+                  <a href="cardapio.html" class="btn-primary shrink-0 whitespace-nowrap">Ver como funciona
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <p class="text-sm lg:whitespace-nowrap">a partir de <span class="font-display text-xl font-semibold text-white">R$ 19,90</span> por cartão</p>
+                </div>
+              </div>
+
+              <div class="relative flex justify-center lg:order-1" aria-hidden="true">
+                <div class="phone">
+                  <div class="flex h-full flex-col bg-zinc-950">
+                    <div class="bg-linear-to-br from-amber-500/40 via-orange-600/20 to-transparent px-4 pt-11 pb-4">
+                      <p class="text-[10px] font-semibold tracking-widest text-accent uppercase">Mesa 07</p>
+                      <p class="font-display text-lg font-semibold text-white">Bistrô Aurora</p>
+                    </div>
+                    <div class="flex gap-1.5 px-4 text-[10px] font-medium">
+                      <span class="rounded-full bg-accent px-2.5 py-1 text-zinc-950">Pratos</span>
+                      <span class="rounded-full bg-white/10 px-2.5 py-1 text-zinc-300">Entradas</span>
+                      <span class="rounded-full bg-white/10 px-2.5 py-1 text-zinc-300">Bebidas</span>
+                    </div>
+                    <div class="mt-3 flex-1 space-y-2 px-4">
+                      <div class="flex items-center gap-3 rounded-xl bg-white/5 p-2">
+                        <span class="size-11 shrink-0 rounded-lg bg-linear-to-br from-amber-400 to-orange-700"></span>
+                        <div class="min-w-0 flex-1"><p class="text-xs font-semibold text-white">Risoto de cogumelos</p><p class="truncate text-[10px] text-zinc-500">Arbóreo, shiitake e parmesão</p></div>
+                        <p class="text-xs font-semibold text-accent">R$ 68</p>
+                      </div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white/5 p-2">
+                        <span class="size-11 shrink-0 rounded-lg bg-linear-to-br from-red-500 to-amber-700"></span>
+                        <div class="min-w-0 flex-1"><p class="text-xs font-semibold text-white">Filé ao molho</p><p class="truncate text-[10px] text-zinc-500">Com purê rústico</p></div>
+                        <p class="text-xs font-semibold text-accent">R$ 79</p>
+                      </div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white/5 p-2">
+                        <span class="size-11 shrink-0 rounded-lg bg-linear-to-br from-lime-400 to-emerald-700"></span>
+                        <div class="min-w-0 flex-1"><p class="text-xs font-semibold text-white">Salada da casa</p><p class="truncate text-[10px] text-zinc-500">Folhas, burrata e pesto</p></div>
+                        <p class="text-xs font-semibold text-accent">R$ 42</p>
+                      </div>
+                      <div class="flex items-center gap-3 rounded-xl bg-white/5 p-2">
+                        <span class="size-11 shrink-0 rounded-lg bg-linear-to-br from-yellow-300 to-orange-500"></span>
+                        <div class="min-w-0 flex-1"><p class="text-xs font-semibold text-white">Bruschetta</p><p class="truncate text-[10px] text-zinc-500">Tomate, manjericão e azeite</p></div>
+                        <p class="text-xs font-semibold text-accent">R$ 32</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute right-0 bottom-8 w-28 rotate-6 sm:right-8 sm:w-32">
+                  <img src="./images/cartao-cardapio.webp" alt="" width="648" height="1026" class="nfc-card animate-float [animation-delay:-3s]">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Casamento -->
+          <article class="theme-wedding reveal glass relative overflow-hidden p-8 md:p-14">
+            <div class="glow -top-32 -right-32 size-[28rem] bg-accent/15"></div>
+            <div class="relative grid items-center gap-14 lg:grid-cols-2">
+              <div>
+                <span class="eyebrow">03 · Para casamentos</span>
+                <h3 class="mt-6 text-3xl font-semibold tracking-tight md:text-4xl">Convite de Casamento</h3>
+                <p class="mt-5 text-lg leading-relaxed">Convites elegantes que abrem a página do casamento: local, horários, confirmação de presença e lista de presentes, tudo num toque.</p>
+                <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Confirmação de presença</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Local com rota no mapa</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Lista de presentes</li>
+                  <li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-accent"></span>Design feito com os noivos</li>
+                </ul>
+                <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:flex-nowrap">
+                  <a href="casamento.html" class="btn-primary shrink-0 whitespace-nowrap">Ver como funciona
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <p class="text-sm lg:whitespace-nowrap">a partir de <span class="font-display text-xl font-semibold text-white">R$ 29,90</span> por cartão</p>
+                </div>
+              </div>
+
+              <div class="relative flex justify-center" aria-hidden="true">
+                <div class="phone">
+                  <div class="flex h-full flex-col items-center bg-linear-to-b from-stone-900 via-zinc-950 to-zinc-950 px-5 pt-14 pb-5 text-center">
+                    <p class="text-[9px] font-semibold tracking-[0.35em] text-zinc-500 uppercase">Vamos nos casar</p>
+                    <p class="mt-3 font-serif text-4xl text-accent italic">Ana</p>
+                    <p class="font-serif text-xl text-zinc-500 italic">&</p>
+                    <p class="font-serif text-4xl text-accent italic">Pedro</p>
+                    <p class="mt-3 text-[10px] tracking-[0.3em] text-zinc-400">14 · 03 · 2027</p>
+                    <div class="mt-5 grid w-full grid-cols-3 gap-2">
+                      <div class="rounded-lg bg-white/5 py-2"><p class="font-display text-sm font-semibold text-white">142</p><p class="text-[8px] text-zinc-500 uppercase">dias</p></div>
+                      <div class="rounded-lg bg-white/5 py-2"><p class="font-display text-sm font-semibold text-white">08</p><p class="text-[8px] text-zinc-500 uppercase">horas</p></div>
+                      <div class="rounded-lg bg-white/5 py-2"><p class="font-display text-sm font-semibold text-white">36</p><p class="text-[8px] text-zinc-500 uppercase">min</p></div>
+                    </div>
+                    <div class="mt-auto w-full space-y-2 text-xs font-semibold">
+                      <div class="rounded-full bg-accent py-2 text-zinc-950">Confirmar presença</div>
+                      <div class="rounded-full border border-white/15 py-2 text-white">Como chegar</div>
+                      <div class="rounded-full border border-white/15 py-2 text-white">Lista de presentes</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute bottom-8 left-0 w-28 -rotate-[8deg] sm:left-8 sm:w-32">
+                  <img src="./images/cartao-casamento.webp" alt="" width="648" height="1026" class="nfc-card animate-float [animation-delay:-1.5s]">
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Por que Dá um Toque ═══════════ -->
+    <section class="pb-24 md:pb-32">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="eyebrow">Por que Dá um Toque</span>
+          <h2 class="section-title">Feito para impressionar.<br>Pensado para durar.</h2>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-3 md:grid-rows-2">
+          <div class="reveal glass relative flex flex-col justify-end overflow-hidden p-8 md:row-span-2">
+            <div class="absolute top-16 left-1/2 size-56 -translate-x-1/2" aria-hidden="true">
+              <span class="nfc-ring"></span>
+              <span class="nfc-ring [animation-delay:1s]"></span>
+              <span class="nfc-ring [animation-delay:2s]"></span>
+              <span class="absolute inset-0 m-auto grid size-20 place-items-center rounded-full bg-linear-to-br from-accent to-accent-2 text-zinc-950">
+                <svg class="size-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a9 9 0 0 1 0 12"/><path d="M15 3.5a13 13 0 0 1 0 17"/></svg>
+              </span>
+            </div>
+            <div class="mt-72">
+              <h3 class="text-2xl font-semibold">Nenhum aplicativo</h3>
+              <p class="mt-3 leading-relaxed">Os celulares com NFC leem o cartão sozinhos: iPhone XS ou mais novo e a maioria dos Android. Para os demais, o QR code resolve.</p>
+            </div>
+          </div>
+          <div class="reveal glass p-8">
+            <div class="icon-box"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+            <h3 class="mt-6 text-xl font-semibold">Sempre atualizado</h3>
+            <p class="mt-3 leading-relaxed">Mudou telefone, preço ou horário? A página muda e o cartão continua o mesmo.</p>
+          </div>
+          <div class="reveal glass p-8 [transition-delay:120ms]">
+            <div class="icon-box"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1Z"/></svg></div>
+            <h3 class="mt-6 text-xl font-semibold">Design exclusivo</h3>
+            <p class="mt-3 leading-relaxed">Arte criada do zero com a sua identidade: cores, logo e estilo.</p>
+          </div>
+          <div class="reveal glass p-8">
+            <div class="icon-box"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
+            <h3 class="mt-6 text-xl font-semibold">Atendimento próximo</h3>
+            <p class="mt-3 leading-relaxed">Do pedido à entrega, você fala direto com a gente pelo WhatsApp.</p>
+          </div>
+          <div class="reveal glass p-8 [transition-delay:120ms]">
+            <div class="icon-box"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3 class="mt-6 text-xl font-semibold">Testado antes de enviar</h3>
+            <p class="mt-3 leading-relaxed">Cada cartão é gravado e testado para chegar pronto para o primeiro toque.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Perguntas frequentes ═══════════ -->
+    <section class="pb-24 md:pb-32">
+      <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+        <div class="reveal">
+          <span class="eyebrow">Dúvidas</span>
+          <h2 class="section-title">Perguntas frequentes</h2>
+          <p class="section-lead">Não achou o que procurava? Chame a gente no WhatsApp.</p>
+          <a data-whatsapp="Olá! Tenho uma dúvida sobre os cartões NFC." class="btn-ghost mt-8">Tirar uma dúvida</a>
+        </div>
+        <div class="reveal space-y-4">
+          <details class="faq">
+            <summary>O que é NFC?</summary>
+            <p>É a tecnologia de comunicação por aproximação, a mesma do pagamento pelo celular. O chip do cartão guarda um link e o envia para o celular quando os dois se encostam.</p>
+          </details>
+          <details class="faq">
+            <summary>Funciona em qualquer celular?</summary>
+            <p>Funciona na maioria dos smartphones com NFC: iPhone XS ou mais novo e boa parte dos Android (com o NFC ativado). Para celulares sem NFC, o cartão também pode ter um QR code.</p>
+          </details>
+          <details class="faq">
+            <summary>Posso mudar as informações depois?</summary>
+            <p>Sim. O chip aponta para uma página digital, e é ela que é atualizada. O cartão físico continua o mesmo.</p>
+          </details>
+          <details class="faq">
+            <summary>Como faço o pedido?</summary>
+            <p>Escolha a modalidade, veja os detalhes e os preços, e clique em um dos botões para falar com a gente pelo WhatsApp. Combinamos tudo por lá.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CTA final ═══════════ -->
+    <section class="pb-24 md:pb-32">
+      <div class="container-x">
+        <div class="reveal glass relative overflow-hidden px-8 py-20 text-center md:px-16">
+          <div class="bg-grid absolute inset-0"></div>
+          <div class="glow -bottom-40 left-1/2 size-[36rem] -translate-x-1/2 bg-accent/25"></div>
+          <div class="relative">
+            <h2 class="text-4xl font-semibold tracking-tight md:text-6xl">Pronto para <span class="text-gradient">dar um toque?</span></h2>
+            <p class="mx-auto mt-6 max-w-xl text-lg">Conte o que você precisa e a gente ajuda a escolher a melhor modalidade.</p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+              <a data-whatsapp class="btn-primary">Chamar no WhatsApp</a>
+              <a href="#modalidades" class="btn-ghost">Ver modalidades</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ Rodapé ═══════════ -->
+  <footer class="border-t border-white/5">
+    <div class="container-x grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
+      <div>
+        <a href="index.html" class="flex items-center gap-2.5 font-display font-semibold text-white">
+          <span class="grid size-8 place-items-center rounded-lg bg-linear-to-br from-accent to-accent-2 text-zinc-950">
+            <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a9 9 0 0 1 0 12"/><path d="M15 3.5a13 13 0 0 1 0 17"/></svg>
+          </span>
+          Dá um Toque
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-relaxed">Cartões NFC personalizados para profissionais, restaurantes e casamentos.</p>
+      </div>
+      <div>
+        <p class="font-display text-sm font-semibold text-white">Modalidades</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="profissional.html" class="transition hover:text-white">Cartão Profissional</a></li>
+          <li><a href="cardapio.html" class="transition hover:text-white">Cardápio Digital</a></li>
+          <li><a href="casamento.html" class="transition hover:text-white">Convite de Casamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display text-sm font-semibold text-white">Contato</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a data-whatsapp class="transition hover:text-white">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5">
+      <p class="container-x py-6 text-xs text-zinc-500">© <span data-year></span> Dá um Toque. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="./src/main.js"></script>
+</body>
+</html>
